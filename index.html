@@ -2,214 +2,343 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width">
-  <meta name="theme-color" content="#09f">
-  <title>Portfolio de JYG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <title>Javier Yago Giménez · Desarrollador frontend y full-stack</title>
 
-  <!-- favicon -->
   <link rel="icon" href="moon.jpg" type="image/jpeg">
 
   <meta name="robots" content="index,follow">
-  <meta name="description" content="Portfolio de Javier Yago Giménez, Ingeniero de Software">
+  <meta name="description" content="Portfolio de Javier Yago Giménez, ingeniero informático especializado en ingeniería del software. Desarrollo frontend y full-stack.">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Portfolio de JYG">
-  <meta property="og:description" content="Ingeniero de Software - proyectos y contacto.">
+  <meta property="og:title" content="Javier Yago Giménez · Desarrollador frontend y full-stack">
+  <meta property="og:description" content="Ingeniero informático. Proyectos, experiencia y contacto.">
   <meta property="og:type" content="website">
 
-  <!-- CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg: #eef1f6;
+      --surface: #ffffff;
+      --ink: #14213d;
+      --muted: #52607a;
+      --line: #cfd6e4;
+      --accent: #2f4bff;
+      --accent-ink: #ffffff;
+      --gold: #f2b705;
+      --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #101729;
+        --surface: #182240;
+        --ink: #eaeefb;
+        --muted: #a2aecb;
+        --line: #2b3861;
+        --accent: #7d92ff;
+        --accent-ink: #101729;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background: #1e1e1e;   /* fondo más oscuro */
-      color: #f0f0f0;
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
     }
 
-    header {
-      background: #2a2a2a;
-      padding: 1rem;
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
-    nav a {
-      margin-right: 1rem;
-      text-decoration: none;
-      color: #f0f0f0;
-    }
-
-    main {
-      max-width: 900px;
+    .wrap {
+      max-width: 62rem;
       margin: 0 auto;
-      padding: 1rem;
+      padding: 0 1.5rem;
     }
 
-    /* bloque texto + imagen */
-    .intro {
+    /* Navegación */
+    header.top {
+      border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
       flex-wrap: wrap;
+      gap: .5rem 1.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
     }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+    nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
 
-    .intro img {
-      max-width: 200px;
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: end;
+      padding: 4.5rem 0 3.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.75rem, 8vw, 5.5rem);
+      line-height: .95;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.5rem;
+    }
+    .hero .lead {
+      font-size: 1.25rem;
+      max-width: 34rem;
+      margin: 0 0 1.75rem;
+    }
+    .hero img {
+      width: 220px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      border-bottom: 8px solid var(--gold);
+      background: var(--surface);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.25rem;
       border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn.secondary { color: var(--accent); }
+    .btn:hover { filter: brightness(1.1); text-decoration: none; }
+
+    /* Secciones */
+    section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 2rem;
     }
 
-    .youtube-iframe {
-      width: 100%;
-      aspect-ratio: 16/9;
-      border: 0;
+    /* Proyectos: filas anchas con un proyecto destacado */
+    .project {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: 1rem 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project:first-of-type { padding-top: 0; }
+    .project:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .project h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin: 0 0 .5rem;
+    }
+    .project .meta { color: var(--muted); font-size: .95rem; margin: 0; }
+    .project p { margin: 0 0 .75rem; max-width: 40rem; }
+    .project ul.stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 .75rem;
+    }
+    .project ul.stack li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .1rem .75rem;
+      font-size: .9rem;
+    }
+    .project.featured h3::after {
+      content: "Trabajo de fin de grado";
+      display: block;
+      width: fit-content;
+      margin-top: .5rem;
+      background: var(--gold);
+      color: #14213d;
+      font-family: var(--font-body);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: .1rem .6rem;
+      border-radius: 4px;
     }
 
-    dialog {
-      padding: 1rem;
-      border-radius: 6px;
+    /* Experiencia y formación */
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: .25rem 2rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline li:first-child { padding-top: 0; }
+    .timeline li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .timeline .when { color: var(--muted); }
+    .timeline h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
+    .timeline p { margin: 0; max-width: 40rem; }
+
+    .skills { columns: 2; column-gap: 2rem; margin: 0; padding-left: 1.25rem; max-width: 34rem; }
+    .skills li { margin-bottom: .35rem; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      .hero img { width: 150px; order: -1; }
+      .project, .timeline li { grid-template-columns: 1fr; }
+      .skills { columns: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navegación -->
-  <header>
-    <nav>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="https://www.linkedin.com/in/javier-yago-gim%C3%A9nez-a77a71365/" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="https://github.com/JavierYago" target="_blank" rel="noreferrer">GitHub</a>
-    </nav>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio">JYG</a>
+      <nav aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- Encabezado + imagen alineada a la derecha -->
-    <section class="intro">
+  <main id="inicio" class="wrap">
+
+    <div class="hero">
       <div>
-        <h1>Portfolio de Javier Yago Giménez</h1>
-        <p><strong>Ingeniero de Software</strong> con 1 año de experiencia</p>
+        <h1>Javier Yago Giménez</h1>
+        <p class="lead">
+          Ingeniero informático, especializado en ingeniería del software. Desarrollo aplicaciones web de principio a fin y busco mi primer puesto como desarrollador frontend o full-stack.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn secondary" href="mailto:javieryagogimenez@gmail.com">Escríbeme</a>
+        </div>
       </div>
       <img src="mifoto.jpg"
-           alt="fotografía de Javier Yago Giménez sonriendo con camiseta blanca"
-           title="Foto de JYG">
+           alt="Fotografía de Javier Yago Giménez sonriendo con camiseta blanca"
+           width="220" height="275">
+    </div>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+
+      <article class="project featured">
+        <div>
+          <h3>CampusCRA</h3>
+          <p class="meta">Campus virtual gamificado</p>
+        </div>
+        <div>
+          <p>
+            Plataforma de campus virtual para colegios rurales agrupados (alumnado de 6 a 12 años). Incluye personalización de avatares, una economía de monedas virtuales y multijugador en tiempo real. Es el sistema que desarrollé y defendí como trabajo de fin de grado.
+          </p>
+          <ul class="stack" aria-label="Tecnologías">
+            <li>Godot (HTML5/WebGL)</li>
+            <li>Node.js</li>
+            <li>API REST</li>
+            <li>WebSockets</li>
+            <li>MongoDB</li>
+            <li>Render</li>
+          </ul>
+          <!-- TODO: añade aquí el enlace al repositorio o a la demo -->
+        </div>
+      </article>
+
     </section>
 
     <!-- Experiencia -->
     <section id="experiencia">
-      <h2>Experiencia</h2>
-      <ul>
-        <li>Esii</li>
-        <li>Maestranza Aérea</li>
+      <h2>Experiencia y formación</h2>
+      <ul class="timeline">
+        <li>
+          <span class="when">Feb – jun 2026</span>
+          <div>
+            <h3>Prácticas de desarrollo de software · Teknei Lab S.L.</h3>
+            <p>Automatización de procesos con Python y Odoo, infraestructura en AWS (CDK, Lambda, S3 y Bedrock) y trabajo con IA generativa.</p>
+          </div>
+        </li>
+        <!-- TODO: si quieres mantener Esii y Maestranza Aérea, añade aquí sus fechas y qué hiciste -->
+        <li>
+          <span class="when">Grado completado</span>
+          <div>
+            <h3>Grado en Ingeniería Informática · Universidad de Castilla-La Mancha</h3>
+            <p>Especialidad en Ingeniería del Software, cursada en Albacete.</p>
+          </div>
+        </li>
       </ul>
     </section>
 
-    <!-- Tecnologías favoritas -->
-    <aside>
-      <header><h3>Tecnologías favoritas</h3></header>
-      <ol>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-      </ol>
-    </aside>
-
-    <!-- Proyectos -->
-    <section id="proyectos">
-      <h2>Proyectos realizados</h2>
-      <article>
-        <header><h4>Sitio Web Corporativo</h4></header>
-        <p>Desarrollo de un sitio Web corporativo con una interfaz amigable y moderna</p>
-        <footer><small>Tecnologías utilizadas: HTML, CSS, JavaScript</small></footer>
-      </article>
+    <!-- Tecnologías -->
+    <section id="tecnologias">
+      <h2>Tecnologías</h2>
+      <ul class="skills">
+        <li>HTML, CSS y JavaScript</li>
+        <li>Node.js y APIs REST</li>
+        <li>MongoDB</li>
+        <li>Python</li>
+        <li>AWS: CDK, Lambda, S3, Bedrock</li>
+        <li>Godot Engine</li>
+        <!-- TODO: añade aquí frameworks frontend (React, Angular, Vue...) si los usas -->
+      </ul>
     </section>
 
-    <!-- Formulario -->
-    <section>
-      <h2>Formulario de contacto</h2>
-      <form method="post" action="/">
-        <fieldset>
-          <legend>Información personal</legend>
-          <label for="name">Nombre:</label>
-          <input type="text" id="name" placeholder="Tu nombre" required>
-
-          <label for="em">E-mail:</label>
-          <input type="email" id="em" placeholder="a@a.es" required>
-
-          <label for="tel">Teléfono:</label>
-          <input type="tel" id="tel" placeholder="+34 123 456 789" pattern="^\+?\d{7,15}$">
-        </fieldset>
-
-        <fieldset>
-          <legend>Otros</legend>
-          <label for="why">¿Sobre qué quieres contactar?</label>
-          <select name="why" id="why">
-            <option value="1">Trabajo</option>
-            <option value="2">Consulta</option>
-            <option value="3">Otros</option>
-          </select>
-
-          <label for="lang-input">¿Qué lenguaje necesitas ayuda?</label>
-          <input list="lang" id="lang-input" name="lang">
-          <datalist id="lang">
-            <option value="JavaScript">
-            <option value="Python">
-            <option value="C++">
-          </datalist>
-
-          <label for="terms">Acepta los términos</label>
-          <input type="checkbox" id="terms" name="terms" required>
-        </fieldset>
-
-        <button type="submit">Enviar contacto</button>
-        <button type="reset">Borrar formulario</button>
-      </form>
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>La forma más rápida de escribirme es por correo. También me encuentras en LinkedIn y GitHub.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:javieryagogimenez@gmail.com">javieryagogimenez@gmail.com</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/javier-yago-gim%C3%A9nez-a77a71365/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn secondary" href="https://github.com/JavierYago" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
     </section>
 
-    <!-- FAQ -->
-    <section>
-      <h2>Preguntas frecuentes</h2>
-      <details>
-        <summary>¿Cómo contacto?</summary>
-        <p>Enviando un correo a javieryagogimenez@gmail.com</p>
-      </details>
-      <details>
-        <summary>¿Cómo me llamo?</summary>
-        <p>Javier Yago Giménez</p>
-      </details>
-    </section>
-
-    <!-- Multimedia -->
-    <section id="multimedia">
-      <h2>Multimedia</h2>
-      <iframe class="youtube-iframe"
-              src="https://www.youtube.com/embed/KK3KXAECte4?si=oSzUwD0dmFVd0a3z"
-              title="Vídeo de ejemplo"
-              allowfullscreen>
-      </iframe>
-    </section>
-
-    <!-- Modal -->
-    <section>
-      <h2>Diálogo modal</h2>
-      <dialog id="modal">
-        <h3>Se puede abrir un modal</h3>
-        <p>Es totalmente nativo</p>
-        <button id="cerrar">Cerrar</button>
-      </dialog>
-      <button id="show">Ver más información</button>
-    </section>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const modal = document.getElementById('modal');
-      const show = document.getElementById('show');
-      const cerrar = document.getElementById('cerrar');
-
-      show.addEventListener('click', () => modal.showModal());
-      cerrar.addEventListener('click', () => modal.close());
-    });
-  </script>
+  <footer>
+    <div class="wrap">Javier Yago Giménez · Albacete</div>
+  </footer>
 
 </body>
 </html>
