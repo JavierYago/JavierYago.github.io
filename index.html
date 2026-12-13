@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14213d">
-  <title>Javier Yago Giménez · Desarrollador frontend y full-stack</title>
+  <title>Javier Yago Giménez · Desarrollador full-stack</title>
 
   <link rel="icon" href="moon.jpg" type="image/jpeg">
 
   <meta name="robots" content="index,follow">
-  <meta name="description" content="Portfolio de Javier Yago Giménez, ingeniero informático especializado en ingeniería del software. Desarrollo frontend y full-stack.">
+  <meta name="description" content="Portfolio de Javier Yago Giménez, ingeniero informático especializado en ingeniería del software. Desarrollo web full-stack con React y Node.js, AWS e IA generativa.">
 
-  <meta property="og:title" content="Javier Yago Giménez · Desarrollador frontend y full-stack">
+  <meta property="og:title" content="Javier Yago Giménez · Desarrollador full-stack">
   <meta property="og:description" content="Ingeniero informático. Proyectos, experiencia y contacto.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://javieryago.github.io/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,8 +212,9 @@
     .timeline h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
     .timeline p { margin: 0; max-width: 40rem; }
 
-    .skills { columns: 2; column-gap: 2rem; margin: 0; padding-left: 1.25rem; max-width: 34rem; }
-    .skills li { margin-bottom: .35rem; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+    .skills li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
+    .skills strong { display: block; }
 
     footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); }
 
@@ -220,7 +222,7 @@
       .hero { grid-template-columns: 1fr; padding-top: 3rem; }
       .hero img { width: 150px; order: -1; }
       .project, .timeline li { grid-template-columns: 1fr; }
-      .skills { columns: 1; }
+      .skills { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -248,7 +250,7 @@
       <div>
         <h1>Javier Yago Giménez</h1>
         <p class="lead">
-          Ingeniero informático, especializado en ingeniería del software. Desarrollo aplicaciones web de principio a fin y busco mi primer puesto como desarrollador frontend o full-stack.
+          Desarrollador full-stack e ingeniero informático (Ingeniería del Software). Creo aplicaciones web de principio a fin, con experiencia en prácticas en AWS e IA generativa. Busco un puesto junior.
         </p>
         <div class="actions">
           <a class="btn primary" href="#proyectos">Ver proyectos</a>
@@ -271,17 +273,65 @@
         </div>
         <div>
           <p>
-            Plataforma de campus virtual para colegios rurales agrupados (alumnado de 6 a 12 años). Incluye personalización de avatares, una economía de monedas virtuales y multijugador en tiempo real. Es el sistema que desarrollé y defendí como trabajo de fin de grado.
+            Campus virtual para colegios rurales agrupados (alumnado de 6 a 12 años), con personalización de avatares, economía de monedas virtuales y multijugador en tiempo real.
           </p>
           <ul class="stack" aria-label="Tecnologías">
             <li>Godot (HTML5/WebGL)</li>
             <li>Node.js</li>
             <li>API REST</li>
             <li>WebSockets</li>
-            <li>MongoDB</li>
+            <li>MongoDB Atlas</li>
             <li>Render</li>
           </ul>
-          <!-- TODO: añade aquí el enlace al repositorio o a la demo -->
+          <!-- Añade aquí el enlace a la demo o al repositorio -->
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Navigation Locker</h3>
+          <p class="meta">App Android de seguridad al volante</p>
+        </div>
+        <div>
+          <p>
+            Detecta que vas en coche y bloquea el móvil, con un desbloqueo pensado solo para pasajeros. Nació tras cruzarme en carretera con un conductor mirando el móvil.
+          </p>
+          <ul class="stack" aria-label="Tecnologías">
+            <li>Android</li>
+          </ul>
+          <!-- Cuando el repositorio sea público, descomenta:
+          <a href="https://github.com/JavierYago/Navigation-Locker" target="_blank" rel="noreferrer">Ver código</a> -->
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Comercio electrónico a medida</h3>
+          <p class="meta">Proyecto universitario · Ingeniería del Software II</p>
+        </div>
+        <div>
+          <p>
+            Tienda online desarrollada a medida en tres sprints.
+          </p>
+          <ul class="stack" aria-label="Tecnologías">
+            <li>C#</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Videojuego web y entrega continua</h3>
+          <p class="meta">Proyectos universitarios</p>
+        </div>
+        <div>
+          <p>
+            Un videojuego web en Procesos de Ingeniería del Software y, en Gestión de Proyectos Software, un pipeline de CI/CD y el rol de Product Owner.
+          </p>
+          <ul class="stack" aria-label="Tecnologías">
+            <li>CI/CD</li>
+            <li>Agile</li>
+          </ul>
         </div>
       </article>
 
@@ -295,15 +345,27 @@
           <span class="when">Feb – jun 2026</span>
           <div>
             <h3>Prácticas de desarrollo de software · Teknei Lab S.L.</h3>
-            <p>Automatización de procesos con Python y Odoo, infraestructura en AWS (CDK, Lambda, S3 y Bedrock) y trabajo con IA generativa.</p>
+            <p>Automatización de datos de proyectos con Python, Odoo y React. Participé en un buscador semántico con IA sobre AWS (CDK): mejoré sus resultados e integré AWS Location Service para ordenar las ofertas por cercanía.</p>
           </div>
         </li>
-        <!-- TODO: si quieres mantener Esii y Maestranza Aérea, añade aquí sus fechas y qué hiciste -->
         <li>
-          <span class="when">Grado completado</span>
+          <span class="when">Sep 2022 – jun 2026</span>
           <div>
             <h3>Grado en Ingeniería Informática · Universidad de Castilla-La Mancha</h3>
             <p>Especialidad en Ingeniería del Software, cursada en Albacete.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">En curso</span>
+          <div>
+            <h3>Formación complementaria</h3>
+            <p>CS50's Introduction to Artificial Intelligence with Python (HarvardX), un curso de IA de Anthropic y Foundations of Front-End Web Development (Udemy).</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Idiomas</span>
+          <div>
+            <h3>Español nativo · Inglés B1 (UNED)</h3>
           </div>
         </li>
       </ul>
@@ -313,13 +375,12 @@
     <section id="tecnologias">
       <h2>Tecnologías</h2>
       <ul class="skills">
-        <li>HTML, CSS y JavaScript</li>
-        <li>Node.js y APIs REST</li>
-        <li>MongoDB</li>
-        <li>Python</li>
-        <li>AWS: CDK, Lambda, S3, Bedrock</li>
-        <li>Godot Engine</li>
-        <!-- TODO: añade aquí frameworks frontend (React, Angular, Vue...) si los usas -->
+        <li><strong>Frontend:</strong> React, JavaScript, TypeScript, HTML, CSS</li>
+        <li><strong>Backend:</strong> Node.js, APIs REST, WebSockets, Python, Java, C#</li>
+        <li><strong>Datos:</strong> PostgreSQL, Oracle (PL/SQL), MongoDB, SQL</li>
+        <li><strong>Cloud y DevOps:</strong> AWS (CDK, Lambda, S3, Bedrock), Azure, Docker, CI/CD, Git</li>
+        <li><strong>Metodologías:</strong> Scrum, Kanban, UML</li>
+        <li><strong>Otros:</strong> C, C++, Godot, Odoo</li>
       </ul>
     </section>
 
@@ -329,7 +390,7 @@
       <p>La forma más rápida de escribirme es por correo. También me encuentras en LinkedIn y GitHub.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:javieryagogimenez@gmail.com">javieryagogimenez@gmail.com</a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/javier-yago-gim%C3%A9nez-a77a71365/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/javieryagog/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a class="btn secondary" href="https://github.com/JavierYago" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </section>
