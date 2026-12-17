@@ -1,405 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14213d">
-  <title>Javier Yago Giménez · Desarrollador full-stack</title>
-
-  <link rel="icon" href="moon.jpg" type="image/jpeg">
-
-  <meta name="robots" content="index,follow">
-  <meta name="description" content="Portfolio de Javier Yago Giménez, ingeniero informático especializado en ingeniería del software. Desarrollo web full-stack con React y Node.js, AWS e IA generativa.">
-
-  <meta property="og:title" content="Javier Yago Giménez · Desarrollador full-stack">
-  <meta property="og:description" content="Ingeniero informático. Proyectos, experiencia y contacto.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://javieryago.github.io/">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #eef1f6;
-      --surface: #ffffff;
-      --ink: #14213d;
-      --muted: #52607a;
-      --line: #cfd6e4;
-      --accent: #2f4bff;
-      --accent-ink: #ffffff;
-      --gold: #f2b705;
-      --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-      --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #101729;
-        --surface: #182240;
-        --ink: #eaeefb;
-        --muted: #a2aecb;
-        --line: #2b3861;
-        --accent: #7d92ff;
-        --accent-ink: #101729;
-      }
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-    }
-
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { text-decoration-thickness: 2px; }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    .wrap {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Navegación */
-    header.top {
-      border-bottom: 1px solid var(--line);
-    }
-    header.top .wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem 1.75rem;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1rem;
-      padding-bottom: 1rem;
-    }
-    .brand {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-    nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    nav a:hover { color: var(--accent); }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2.5rem;
-      align-items: end;
-      padding: 4.5rem 0 3.5rem;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2.75rem, 8vw, 5.5rem);
-      line-height: .95;
-      letter-spacing: -0.03em;
-      margin: 0 0 1.5rem;
-    }
-    .hero .lead {
-      font-size: 1.25rem;
-      max-width: 34rem;
-      margin: 0 0 1.75rem;
-    }
-    .hero img {
-      width: 220px;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 14px;
-      border-bottom: 8px solid var(--gold);
-      background: var(--surface);
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .btn {
-      display: inline-block;
-      padding: .7rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 2px solid var(--accent);
-    }
-    .btn.primary { background: var(--accent); color: var(--accent-ink); }
-    .btn.secondary { color: var(--accent); }
-    .btn:hover { filter: brightness(1.1); text-decoration: none; }
-
-    /* Secciones */
-    section { padding: 3rem 0; border-top: 1px solid var(--line); }
-    section h2 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      letter-spacing: -0.02em;
-      margin: 0 0 2rem;
-    }
-
-    /* Proyectos: filas anchas con un proyecto destacado */
-    .project {
-      display: grid;
-      grid-template-columns: 12rem 1fr;
-      gap: 1rem 2rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .project:first-of-type { padding-top: 0; }
-    .project:last-of-type { border-bottom: 0; padding-bottom: 0; }
-    .project h3 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      line-height: 1.2;
-      margin: 0 0 .5rem;
-    }
-    .project .meta { color: var(--muted); font-size: .95rem; margin: 0; }
-    .project p { margin: 0 0 .75rem; max-width: 40rem; }
-    .project ul.stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      list-style: none;
-      padding: 0;
-      margin: 0 0 .75rem;
-    }
-    .project ul.stack li {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: .1rem .75rem;
-      font-size: .9rem;
-    }
-    .project.featured h3::after {
-      content: "Trabajo de fin de grado";
-      display: block;
-      width: fit-content;
-      margin-top: .5rem;
-      background: var(--gold);
-      color: #14213d;
-      font-family: var(--font-body);
-      font-size: .8rem;
-      font-weight: 600;
-      padding: .1rem .6rem;
-      border-radius: 4px;
-    }
-
-    /* Experiencia y formación */
-    .timeline { list-style: none; margin: 0; padding: 0; }
-    .timeline li {
-      display: grid;
-      grid-template-columns: 12rem 1fr;
-      gap: .25rem 2rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .timeline li:first-child { padding-top: 0; }
-    .timeline li:last-child { border-bottom: 0; padding-bottom: 0; }
-    .timeline .when { color: var(--muted); }
-    .timeline h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
-    .timeline p { margin: 0; max-width: 40rem; }
-
-    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; list-style: none; margin: 0; padding: 0; }
-    .skills li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
-    .skills strong { display: block; }
-
-    footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); }
-
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
-      .hero img { width: 150px; order: -1; }
-      .project, .timeline li { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Yago Giménez · Ingeniero de Software Junior</title>
+<meta name="description" content="Portfolio de Javier Yago Giménez: Python, AWS e IA aplicada y desarrollo full-stack. Proyectos desplegados y publicados.">
+<link rel="icon" href="moon.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header><div class="wrap"><a class="brand" href="#inicio">JYG · GREMIO</a><nav><a href="#proyectos">Misiones</a><a href="#experiencia">Registro</a><a href="#tecnologias">Equipo</a><a href="#contacto">Contacto</a></nav></div></header>
+<main id="inicio" class="wrap">
+<div class="hero"><div>
+<p class="kicker">Tarjeta de cazador · Albacete</p>
+<h1>Javier Yago Giménez</h1>
+<p class="lead"><strong>Ingeniero de Software Junior · Python, AWS e IA aplicada · Full-stack.</strong> Construyo y despliego productos completos: APIs con IA, aplicaciones web y apps Android publicadas. Busco mi primer empleo junior, en Albacete o fuera, presencial, híbrido o remoto.</p>
+<div class="actions"><a class="btn primary" href="#proyectos">Ver misiones</a><a class="btn" href="https://github.com/JavierYago">GitHub</a><a class="btn" href="https://www.linkedin.com/in/javieryagog/">LinkedIn</a></div>
+</div><img src="mifoto.jpg" alt="Fotografía de Javier Yago Giménez" width="220" height="275"></div>
 
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#inicio">JYG</a>
-      <nav aria-label="Principal">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-    </div>
-  </header>
+<section id="proyectos"><h2>Tablón de misiones</h2><p class="sub">Proyectos reales, desplegados o publicados. Cada ficha dice qué demuestra.</p>
+<div class="quests">
+<article class="quest"><span class="stamp">DESPLEGADO</span><h3>mh_builder_web</h3><p class="meta">Optimizador de builds · FastAPI en Render</p><p>Recomienda la mejor build montable según progreso, inventario real y debilidades del monstruo, con explicaciones por pieza y gap de búsqueda medido contra un oráculo exacto.</p><ul class="stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>JavaScript</li><li>Render</li></ul><a href="https://mh-builder-web.onrender.com">Demo en vivo</a> · <a href="https://github.com/JavierYago/mh_builder_web">Código</a></article>
+<article class="quest"><span class="stamp">PUBLICADO</span><h3>Navigation Locker</h3><p class="meta">App Android de seguridad al volante</p><p>Bloquea apps distractoras al conducir usando reconocimiento de actividad, GPS durante el trayecto, Bluetooth del coche y accesibilidad sin leer la pantalla. Release pública v0.1.0 con APK firmado.</p><ul class="stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li></ul><a href="https://github.com/JavierYago/Navigation-Locker">Código y descarga</a></article>
+<article class="quest"><span class="stamp">TFG</span><h3>CampusCRA</h3><p class="meta">Campus virtual gamificado</p><p>Campus para colegios rurales agrupados con personalización de avatares, economía de monedas virtuales y multijugador en tiempo real.</p><ul class="stack"><li>Godot</li><li>Node.js</li><li>WebSockets</li><li>MongoDB</li></ul></article>
+</div></section>
 
-  <main id="inicio" class="wrap">
+<section id="experiencia"><h2>Registro de cacerías</h2><p class="sub">Experiencia y formación.</p>
+<ul class="timeline">
+<li><span class="when">Feb – jun 2026</span><div><h3>Prácticas de desarrollo de software · Teknei</h3><p>Proyecto serverless de búsqueda de empleo con IA: mejora de pruebas y validación de consultas sobre búsqueda semántica con Amazon Bedrock e infraestructura como código en AWS CDK; implementación de AWS Location Service para búsquedas geográficas. Proyecto de seguimiento en Odoo: extracción de tiempo, coste, cierre y avance para gráficos de progreso que ayudaran a detectar pérdidas y proyectos próximos a finalizar.</p></div></li>
+<li><span class="when">2022 – 2026</span><div><h3>Grado en Ingeniería Informática · UCLM</h3><p>Especialización en Ingeniería del Software, Albacete.</p></div></li>
+<li><span class="when">Idiomas</span><div><h3>Español nativo · Inglés B1, B2 en curso</h3></div></li>
+</ul></section>
 
-    <div class="hero">
-      <div>
-        <h1>Javier Yago Giménez</h1>
-        <p class="lead">
-          Desarrollador full-stack e ingeniero informático (Ingeniería del Software). Creo aplicaciones web de principio a fin, con experiencia en prácticas en AWS e IA generativa. Busco un puesto junior.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#proyectos">Ver proyectos</a>
-          <a class="btn secondary" href="mailto:javieryagogimenez@gmail.com">Escríbeme</a>
-        </div>
-      </div>
-      <img src="mifoto.jpg"
-           alt="Fotografía de Javier Yago Giménez sonriendo con camiseta blanca"
-           width="220" height="275">
-    </div>
+<section id="tecnologias"><h2>Equipo</h2><p class="sub">Tecnologías que uso y puedo defender.</p>
+<ul class="skills">
+<li><strong>IA aplicada y backend</strong>Python, FastAPI, APIs REST, Node.js</li>
+<li><strong>Cloud</strong>AWS CDK, Lambda, S3, Amazon Bedrock, AWS Location Service</li>
+<li><strong>Datos</strong>SQL, PostgreSQL, MongoDB, SQLite, Odoo</li>
+<li><strong>Frontend y móvil</strong>JavaScript, HTML, CSS, Kotlin, Jetpack Compose</li>
+<li><strong>Forma de trabajar</strong>Git, GitHub, pruebas de software, Agile</li>
+</ul></section>
 
-    <!-- Proyectos -->
-    <section id="proyectos">
-      <h2>Proyectos</h2>
-
-      <article class="project featured">
-        <div>
-          <h3>CampusCRA</h3>
-          <p class="meta">Campus virtual gamificado</p>
-        </div>
-        <div>
-          <p>
-            Campus virtual para colegios rurales agrupados (alumnado de 6 a 12 años), con personalización de avatares, economía de monedas virtuales y multijugador en tiempo real.
-          </p>
-          <ul class="stack" aria-label="Tecnologías">
-            <li>Godot (HTML5/WebGL)</li>
-            <li>Node.js</li>
-            <li>API REST</li>
-            <li>WebSockets</li>
-            <li>MongoDB Atlas</li>
-            <li>Render</li>
-          </ul>
-          <!-- Añade aquí el enlace a la demo o al repositorio -->
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>Navigation Locker</h3>
-          <p class="meta">App Android de seguridad al volante</p>
-        </div>
-        <div>
-          <p>
-            Detecta que vas en coche y bloquea el móvil, con un desbloqueo pensado solo para pasajeros. Nació tras cruzarme en carretera con un conductor mirando el móvil.
-          </p>
-          <ul class="stack" aria-label="Tecnologías">
-            <li>Android</li>
-          </ul>
-          <!-- Cuando el repositorio sea público, descomenta:
-          <a href="https://github.com/JavierYago/Navigation-Locker" target="_blank" rel="noreferrer">Ver código</a> -->
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>Comercio electrónico a medida</h3>
-          <p class="meta">Proyecto universitario · Ingeniería del Software II</p>
-        </div>
-        <div>
-          <p>
-            Tienda online desarrollada a medida en tres sprints.
-          </p>
-          <ul class="stack" aria-label="Tecnologías">
-            <li>C#</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <h3>Videojuego web y entrega continua</h3>
-          <p class="meta">Proyectos universitarios</p>
-        </div>
-        <div>
-          <p>
-            Un videojuego web en Procesos de Ingeniería del Software y, en Gestión de Proyectos Software, un pipeline de CI/CD y el rol de Product Owner.
-          </p>
-          <ul class="stack" aria-label="Tecnologías">
-            <li>CI/CD</li>
-            <li>Agile</li>
-          </ul>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- Experiencia -->
-    <section id="experiencia">
-      <h2>Experiencia y formación</h2>
-      <ul class="timeline">
-        <li>
-          <span class="when">Feb – jun 2026</span>
-          <div>
-            <h3>Prácticas de desarrollo de software · Teknei Lab S.L.</h3>
-            <p>Automatización de datos de proyectos con Python, Odoo y React. Participé en un buscador semántico con IA sobre AWS (CDK): mejoré sus resultados e integré AWS Location Service para ordenar las ofertas por cercanía.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Sep 2022 – jun 2026</span>
-          <div>
-            <h3>Grado en Ingeniería Informática · Universidad de Castilla-La Mancha</h3>
-            <p>Especialidad en Ingeniería del Software, cursada en Albacete.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">En curso</span>
-          <div>
-            <h3>Formación complementaria</h3>
-            <p>CS50's Introduction to Artificial Intelligence with Python (HarvardX), un curso de IA de Anthropic y Foundations of Front-End Web Development (Udemy).</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Idiomas</span>
-          <div>
-            <h3>Español nativo · Inglés B1 (UNED)</h3>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Tecnologías -->
-    <section id="tecnologias">
-      <h2>Tecnologías</h2>
-      <ul class="skills">
-        <li><strong>Frontend:</strong> React, JavaScript, TypeScript, HTML, CSS</li>
-        <li><strong>Backend:</strong> Node.js, APIs REST, WebSockets, Python, Java, C#</li>
-        <li><strong>Datos:</strong> PostgreSQL, Oracle (PL/SQL), MongoDB, SQL</li>
-        <li><strong>Cloud y DevOps:</strong> AWS (CDK, Lambda, S3, Bedrock), Azure, Docker, CI/CD, Git</li>
-        <li><strong>Metodologías:</strong> Scrum, Kanban, UML</li>
-        <li><strong>Otros:</strong> C, C++, Godot, Odoo</li>
-      </ul>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <p>La forma más rápida de escribirme es por correo. También me encuentras en LinkedIn y GitHub.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:javieryagogimenez@gmail.com">javieryagogimenez@gmail.com</a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/javieryagog/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="btn secondary" href="https://github.com/JavierYago" target="_blank" rel="noreferrer">GitHub</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">Javier Yago Giménez · Albacete</div>
-  </footer>
-
+<section id="contacto"><h2>Contacto</h2><p>La forma más rápida de escribirme es por correo. También estoy en LinkedIn y GitHub.</p>
+<div class="actions"><a class="btn primary" href="mailto:javieryagogimenez@gmail.com">javieryagogimenez@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/javieryagog/">LinkedIn</a><a class="btn" href="https://github.com/JavierYago">GitHub</a></div></section>
+</main>
+<footer><div class="wrap">Javier Yago Giménez · Albacete · Portfolio inspirado en los juegos de caza, sin assets de ninguna franquicia.</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
